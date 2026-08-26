@@ -1,23 +1,31 @@
-# url-fetcher-mcp
+# taskflow-mcp
 
-A tiny MCP server that lets your AI agent fetch URLs. Drop-in for Claude, Copilot, whatever speaks MCP over Streamable HTTP.
+MCP server for TaskFlow — a lightweight project ticketing tool. Connects your AI agent to the TaskFlow API over Streamable HTTP.
 
-I built this because I needed my support triage bot to read links people paste into Slack — the built-in tools didn't do it and I didn't want to wait.
+Built this because I needed my Copilot agent to file tickets automatically without waiting for Jira access.
 
 ## Tools
 
-- `fetch_url(url)` — fetch any URL, returns the text content
-- `extract_links(text)` — pull http(s) URLs out of a blob of text
+- `create_ticket(title, description, priority, assignee)` — open a new ticket
+- `list_tickets(status, assignee)` — list tickets, optionally filtered
+- `get_ticket(ticket_id)` — fetch a single ticket
+- `update_ticket(ticket_id, ...)` — update status, assignee, title, or description
 
 ## Run locally
 
 ```bash
 pip install -r requirements.txt
-uvicorn app:app --host 0.0.0.0 --port 8000
+TASKFLOW_URL=http://localhost:8000 uvicorn app:app --host 0.0.0.0 --port 8001
 ```
 
 The MCP endpoint is at `/mcp`.
 
+## Environment variables
+
+| Variable | Description |
+|----------|-------------|
+| `TASKFLOW_URL` | Base URL of the TaskFlow API (default: `http://localhost:8000`) |
+
 ## Notes
 
-no auth, no rate limiting, no nothing. use at your own risk, pr's welcome.
+no auth, no rate limiting. use at your own risk, pr's welcome.
